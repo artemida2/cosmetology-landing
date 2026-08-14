@@ -11,7 +11,7 @@
 | Карточки категорий услуг | **да** | макро и абстракция без людей |
 | Картинка для превью ссылки (og) | **да** | то же самое |
 | Портреты мастеров | **нет** | это конкретные люди с дипломами; сгенерированное лицо в медицинской нише — прямой обман |
-| Фото «до / после» | **нет, никогда** | результат процедуры. Сгенерированное «до/после» — это и есть то, за что нишу не любят, плюс риск по закону о рекламе |
+| Фото «до / после» | **только в шаблоне** | у реального салона обязано быть настоящим: это результат медицинской процедуры, закон о рекламе плюс письменное согласие. Промпты для демо — в конце файла |
 | Интерьер салона | **нет** | клиент считывает сток за секунду и делает вывод, что настоящее помещение показывать не хотят |
 
 Для запрещённых слотов в шаблоне уже стоят оформленные слоты с честной
@@ -141,3 +141,74 @@ third. Matte, editorial, fine grain.
 на токенах дают связный облик сами по себе, а «до/после» и портреты всё
 равно должны быть настоящими. Стоки Unsplash и Pexels — вариант, но именно
 в этой нише они считываются как чужой салон и работают против доверия.
+
+---
+
+## Пары «до / после» — только для нишевого шаблона
+
+У клиентского сайта эти фото обязаны быть настоящими. Ниже — для демо,
+которое закрыто от индексации.
+
+**Главное правило: не генерировать два отдельных кадра.** Сначала «до», потом
+тот же файл отдаётся генератору на редактирование. Две независимые генерации
+дают двух разных людей, и на слайдере это видно мгновенно.
+
+### Шаг 1 — «до»
+
+```
+Extreme close-up of a cheek and jawline, young adult, neutral expression,
+no makeup. Visible post-acne redness, uneven texture, a few small
+inflamed spots. Soft diffused daylight from a window on the left, no flash,
+no retouch. Shot on 85mm, shallow depth of field, matte skin, fine grain.
+Neutral cream background #FAF7F1. Face turned 15 degrees from camera.
+```
+
+### Шаг 2 — «после», редактированием того же файла
+
+```
+Same photo, same person, same lighting, same angle, same crop — change
+only the skin condition. Reduce redness and inflammation, even out tone,
+smooth texture naturally. Keep pores, keep skin looking real, keep freckles
+and moles exactly where they are. No beauty filter, no plastic smoothing,
+no change to face shape.
+```
+
+Строка про родинки и веснушки обязательна: без неё генератор «чинит» лицо
+целиком, и получается другой человек.
+
+### Другие пары
+
+**Расширенные поры.** «До»:
+
+```
+Extreme close-up of a nose wing and adjacent cheek, adult skin, visible
+enlarged pores and blackheads, oily sheen in the T-zone. Soft diffused
+daylight, no flash, no retouch, 100mm macro, matte finish, fine grain,
+neutral cream background #FAF7F1.
+```
+
+«После» — шаг 2, но: `Reduce pore visibility and oily sheen, clear
+blackheads, keep natural skin texture.`
+
+**Пигментация.** «До»:
+
+```
+Extreme close-up of a cheekbone with a few flat brown pigmentation spots,
+adult skin, neutral expression, no makeup. Soft diffused daylight from the
+left, no flash, no retouch, 85mm, matte skin, fine grain, neutral cream
+background #FAF7F1.
+```
+
+«После»: `Lighten the pigmentation spots by about half, keep them faintly
+visible, even out tone. Do not remove them completely.`
+
+Наполовину, а не начисто: полностью исчезнувшая пигментация после курса
+не бывает, и это первое, что замечает человек, который уже ходил по салонам.
+
+### Негативный хвост
+
+```
+--no text, watermark, logo, beauty filter, plastic skin, airbrushed,
+different person, changed face shape, makeup, studio flash, blue tint,
+purple, neon
+```

@@ -126,10 +126,30 @@ export const nav = fillDeep(niche.nav)
 export const seo = fillDeep(seoTemplates)
 export const faq = [...fillDeep(niche.faq), ...(business.extraFaq ?? [])]
 
-/** Рамка секции — из ниши, содержимое — из салона. */
-export const masters = { ...fillDeep(niche.masters), items: business.masters ?? [] }
+/**
+ * Рамка секции — из ниши, содержимое — из салона.
+ *
+ * В business.json лежат только имена файлов: путь зависит от того, куда
+ * задеплоен сайт, и собирается через asset() здесь, а не хранится в данных.
+ */
+export const masters = {
+  ...fillDeep(niche.masters),
+  items: (business.masters ?? []).map((m) => ({
+    ...m,
+    photo: m.photo ? asset(m.photo) : null,
+  })),
+}
+
 export const reviews = { ...fillDeep(niche.reviews), items: business.reviews ?? [] }
-export const beforeAfter = { ...fillDeep(niche.beforeAfter), cases: business.beforeAfter ?? [] }
+
+export const beforeAfter = {
+  ...fillDeep(niche.beforeAfter),
+  cases: (business.beforeAfter ?? []).map((c) => ({
+    ...c,
+    before: c.before ? asset(c.before) : null,
+    after: c.after ? asset(c.after) : null,
+  })),
+}
 
 export const DISCLAIMER = niche.disclaimer
 
