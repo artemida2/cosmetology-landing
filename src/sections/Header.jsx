@@ -2,7 +2,7 @@ import { useState } from "react"
 import { motion, AnimatePresence, useReducedMotion } from "motion/react"
 import { Menu, X, Phone, MessageCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { nav, salon } from "@/data/content"
+import { nav, salon } from "@/data"
 import { DURATION, EASE, layoutSpring } from "@/lib/motion"
 
 export function Header() {

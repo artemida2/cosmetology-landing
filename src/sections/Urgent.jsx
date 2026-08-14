@@ -3,7 +3,7 @@ import { Section } from "@/components/layout/Section"
 import { Button } from "@/components/ui/button"
 import { Reveal } from "@/components/motion/Reveal"
 import { Stagger, StaggerItem } from "@/components/motion/Stagger"
-import { urgent, salon } from "@/data/content"
+import { urgent, salon } from "@/data"
 
 /**
  * Трек «горит». Стоит вторым экраном намеренно: человек в тревоге не листает

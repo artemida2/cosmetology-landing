@@ -8,7 +8,7 @@ import { TextReveal } from "@/components/motion/TextReveal"
 import { Magnetic } from "@/components/motion/Magnetic"
 import { PhotoSlot } from "@/components/ui/PhotoSlot"
 import { Disclaimer } from "@/components/ui/Disclaimer"
-import { hero, salon } from "@/data/content"
+import { hero, salon } from "@/data"
 import { hoverLift, useInteraction } from "@/lib/motion"
 
 /**
@@ -47,7 +47,13 @@ export function Hero() {
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Magnetic>
                 <Button asChild size="lg" variant="accent">
-                  <a href={hero.primaryCta.href} target="_blank" rel="noreferrer noopener">
+                  {/* Мессенджер может быть не заведён у конкретного салона —
+                      тогда ведём на телефон, а не на wa.me/undefined. */}
+                  <a
+                    href={salon.whatsapp ?? salon.phoneHref}
+                    target={salon.whatsapp ? "_blank" : undefined}
+                    rel={salon.whatsapp ? "noreferrer noopener" : undefined}
+                  >
                     <MessageCircle aria-hidden="true" />
                     {hero.primaryCta.label}
                   </a>

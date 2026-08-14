@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils"
  * показывать не хотят. Поэтому вместо стока — честный оформленный слот
  * с подписью, что сюда встаёт.
  *
- * При замене: <img src={...} alt={...} className="h-full w-full object-cover" />
- * внутрь, `label` убрать.
+ * Появилось настоящее фото — передайте `src` и `alt`: подпись слота уйдёт
+ * сама, разметка и пропорции останутся теми же.
  */
 
 const TINTS = {
@@ -25,8 +25,12 @@ export function PhotoSlot({
   className,
   tint = "muted",
   ratio = "4 / 3",
+  src,
+  alt,
   children,
 }) {
+  const hasPhoto = Boolean(src)
+
   return (
     <div
       style={{ aspectRatio: ratio }}
@@ -43,9 +47,19 @@ export function PhotoSlot({
         className="absolute inset-0 -z-10 opacity-70 surface-grain"
       />
 
+      {hasPhoto ? (
+        <img
+          src={src}
+          alt={alt ?? ""}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      ) : null}
+
       {children}
 
-      {label ? (
+      {!hasPhoto && label ? (
         <div className="absolute inset-x-0 bottom-0 p-4">
           <p className="inline-flex flex-col rounded-lg bg-card/85 px-3 py-2 backdrop-blur-sm">
             <span className="text-2xs font-medium uppercase tracking-widest text-muted-foreground">

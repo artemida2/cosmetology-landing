@@ -1,5 +1,5 @@
 import { Disclaimer } from "@/components/ui/Disclaimer"
-import { nav, salon } from "@/data/content"
+import { nav, salon } from "@/data"
 
 /**
  * Подвал с реквизитами. Для лицензируемых процедур обязательны данные

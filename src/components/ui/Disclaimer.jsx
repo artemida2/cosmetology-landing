@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils"
-import { DISCLAIMER } from "@/data/content"
+import { DISCLAIMER } from "@/data"
 
 /**
  * Оговорка по ст. 24 ФЗ «О рекламе».

@@ -1,0 +1,142 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Клиентские данные лендинга",
+  "description": "Всё, что отличает сайт одного бизнеса от сайта соседнего в той же нише. Больше нигде в проекте этих значений быть не должно.",
+  "type": "object",
+  "required": ["slug", "name", "tagline", "city", "cityIn", "address", "phone"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Имя папки, репозитория и кусок публичного URL. Только kebab-case латиницей."
+    },
+    "name": { "type": "string", "minLength": 1, "description": "Название как на вывеске, без организационно-правовой формы." },
+    "legalName": { "type": "string", "description": "Юрлицо для подвала: ООО «Ромашка» или ИП Иванова Вера Петровна." },
+    "tagline": { "type": "string", "description": "Чем занимается, в двух-трёх словах: «салон красоты», «ремонт техники»." },
+
+    "city": { "type": "string", "description": "Именительный падеж: Кострома." },
+    "cityIn": {
+      "type": "string",
+      "description": "Предложный падеж, для «в ___»: Костроме. Заполняется явно — автоматика на русских топонимах врёт (Орёл → в Орле, Великие Луки → в Великих Луках)."
+    },
+    "address": { "type": "string", "description": "Улица и дом. Без города — он подставляется отдельно." },
+    "addressNote": { "type": "string", "description": "Как найти: этаж, вход, ориентир. Можно пустым." },
+    "mapLink": { "type": "string", "description": "Ссылка на точку в Яндекс.Картах или 2ГИС." },
+    "hours": { "type": "string", "description": "Часы работы одной строкой." },
+
+    "phone": { "type": "string", "description": "Как показывать на экране: +7 (900) 123-45-67. tel: собирается автоматически." },
+    "whatsapp": { "type": "string", "description": "Только цифры: 79001234567. Пусто — блок мессенджера не выводится." },
+    "telegram": { "type": "string", "description": "Юзернейм без собаки. Пусто — блок не выводится." },
+    "email": { "type": "string" },
+
+    "legal": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Реквизиты. Для медицинских и подобных услуг лицензия обязательна по закону.",
+      "properties": {
+        "ogrn": { "type": "string" },
+        "inn": { "type": "string" },
+        "license": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "number": { "type": "string" },
+            "date": { "type": "string" },
+            "issuedBy": { "type": "string" },
+            "link": { "type": "string" }
+          }
+        }
+      }
+    },
+
+    "extraServices": {
+      "type": "array",
+      "description": "Услуги и товары сверх типового набора ниши. Дописываются к нишевым, не заменяют их.",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": false,
+        "properties": {
+          "group": { "type": "string", "description": "В какую нишевую группу дописать. Нет такой — появится своя." },
+          "name": { "type": "string" },
+          "price": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+
+    "extraFaq": {
+      "type": "array",
+      "description": "Вопросы, специфичные для этого бизнеса.",
+      "items": {
+        "type": "object",
+        "required": ["q", "a"],
+        "additionalProperties": false,
+        "properties": {
+          "q": { "type": "string" },
+          "a": { "type": "string" }
+        }
+      }
+    },
+
+    "masters": {
+      "type": "array",
+      "description": "Сотрудники салона. Пустой массив — секция покажет оформленные слоты; выдуманных людей здесь быть не должно.",
+      "items": {
+        "type": "object",
+        "required": ["name", "role"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "role": { "type": "string", "description": "Врач-косметолог, мастер лазерной эпиляции и т. п." },
+          "education": { "type": "string", "description": "Учебное заведение, специальность, год выпуска." },
+          "extra": { "type": "string", "description": "Сертификаты и допуски." },
+          "experience": { "type": "string" },
+          "photo": { "type": "string", "description": "Путь от корня сайта: /img/masters/ivanova.jpg" },
+          "tint": { "enum": ["primary", "accent", "ink", "muted"] }
+        }
+      }
+    },
+
+    "reviews": {
+      "type": "array",
+      "description": "Отзывы. Только со ссылкой на площадку — отзыв без источника не публикуется, пустой массив честнее.",
+      "items": {
+        "type": "object",
+        "required": ["text", "author", "source", "href"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "text": { "type": "string" },
+          "author": { "type": "string" },
+          "source": { "type": "string", "description": "2ГИС, Яндекс Карты и т. п." },
+          "href": { "type": "string", "description": "Прямая ссылка на отзыв." },
+          "date": { "type": "string" }
+        }
+      }
+    },
+
+    "beforeAfter": {
+      "type": "array",
+      "description": "Пары фото одного человека, снятые в одинаковом свете. Требуется письменное согласие (ст. 152.1 ГК РФ).",
+      "items": {
+        "type": "object",
+        "required": ["label", "before", "after"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "before": { "type": "string" },
+          "after": { "type": "string" },
+          "procedures": { "type": "string", "description": "Сколько было процедур." },
+          "interval": { "type": "string" },
+          "span": { "type": "string", "description": "Сколько прошло времени." }
+        }
+      }
+    }
+  }
+}

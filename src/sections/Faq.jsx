@@ -3,7 +3,7 @@ import { motion, AnimatePresence, useReducedMotion } from "motion/react"
 import { Plus } from "lucide-react"
 import { Section } from "@/components/layout/Section"
 import { Reveal } from "@/components/motion/Reveal"
-import { faq } from "@/data/content"
+import { faq } from "@/data"
 import { DURATION, EASE } from "@/lib/motion"
 
 /**

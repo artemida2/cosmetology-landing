@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react"
 import { motion, AnimatePresence, useReducedMotion } from "motion/react"
 import { X } from "lucide-react"
-import { salon } from "@/data/content"
+import { salon } from "@/data"
 import { DURATION, EASE } from "@/lib/motion"
 
 /**

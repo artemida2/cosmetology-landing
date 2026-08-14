@@ -1,0 +1,38 @@
+{
+  "$schema": "./business.schema.json",
+
+  "slug": "niche-beauty",
+  "name": "Ольха",
+  "legalName": "ООО «Название»",
+  "tagline": "салон красоты",
+
+  "city": "Кострома",
+  "cityIn": "Костроме",
+  "address": "ул. Примерная, 12, вход со двора",
+  "addressNote": "второй этаж, лифта нет",
+  "mapLink": "https://yandex.ru/maps/",
+  "hours": "Пн–Сб 9:00–20:00, Вс 10:00–18:00",
+
+  "phone": "+7 (000) 000-00-00",
+  "whatsapp": "70000000000",
+  "telegram": "example",
+  "email": "",
+
+  "legal": {
+    "ogrn": "0000000000000",
+    "inn": "0000000000",
+    "license": {
+      "number": "ЛО-00-01-000000",
+      "date": "00.00.0000",
+      "issuedBy": "Департамент здравоохранения области",
+      "link": "#"
+    }
+  },
+
+  "extraServices": [],
+  "extraFaq": [],
+
+  "masters": [],
+  "reviews": [],
+  "beforeAfter": []
+}

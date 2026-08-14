@@ -1,7 +1,7 @@
 import { Section } from "@/components/layout/Section"
 import { Reveal } from "@/components/motion/Reveal"
 import { Stagger, StaggerItem } from "@/components/motion/Stagger"
-import { safety, salon } from "@/data/content"
+import { safety, salon } from "@/data"
 
 /**
  * Единственная инвертированная секция на странице. Тёмная плашка здесь

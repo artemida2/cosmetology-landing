@@ -4,7 +4,7 @@ import { Section } from "@/components/layout/Section"
 import { Reveal } from "@/components/motion/Reveal"
 import { Stagger, StaggerItem } from "@/components/motion/Stagger"
 import { Disclaimer } from "@/components/ui/Disclaimer"
-import { services } from "@/data/content"
+import { services } from "@/data"
 import { hoverLift, useInteraction } from "@/lib/motion"
 
 /**

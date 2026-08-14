@@ -3,7 +3,7 @@ import { ExternalLink } from "lucide-react"
 import { Section } from "@/components/layout/Section"
 import { Reveal } from "@/components/motion/Reveal"
 import { Stagger, StaggerItem } from "@/components/motion/Stagger"
-import { reviews } from "@/data/content"
+import { reviews } from "@/data"
 import { hoverLift, useInteraction } from "@/lib/motion"
 
 /**
@@ -13,6 +13,26 @@ import { hoverLift, useInteraction } from "@/lib/motion"
  */
 export function Reviews() {
   const lift = useInteraction(hoverLift)
+  const items = reviews.items ?? []
+
+  /* Пустой список — штатное состояние нишевого шаблона и нового клона.
+     Выдуманный отзыв хуже отсутствующего: он ровно то, что аудитория этой
+     ниши распознаёт первым. Поэтому вместо карточек — честная строка. */
+  if (items.length === 0) {
+    return (
+      <Section id="reviews" className="bg-secondary/50">
+        <Reveal>
+          <div className="max-w-2xl">
+            <h2 className="text-headline">{reviews.title}</h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">{reviews.lead}</p>
+            <p className="mt-8 rounded-card border border-dashed border-border p-6 text-sm text-muted-foreground">
+              {reviews.emptyNote}
+            </p>
+          </div>
+        </Reveal>
+      </Section>
+    )
+  }
 
   return (
     <Section id="reviews" className="bg-secondary/50">
@@ -24,7 +44,7 @@ export function Reviews() {
       </Reveal>
 
       <Stagger className="mt-12 grid gap-5 md:grid-cols-3">
-        {reviews.items.map((review) => (
+        {items.map((review) => (
           <StaggerItem key={review.id}>
             <motion.figure
               {...lift}

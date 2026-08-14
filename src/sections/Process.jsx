@@ -4,7 +4,7 @@ import { Section } from "@/components/layout/Section"
 import { Reveal } from "@/components/motion/Reveal"
 import { Stagger, StaggerItem } from "@/components/motion/Stagger"
 import { Disclaimer } from "@/components/ui/Disclaimer"
-import { process } from "@/data/content"
+import { process } from "@/data"
 
 /**
  * Пошаговое описание процедуры, включая неприятные места.

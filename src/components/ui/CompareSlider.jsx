@@ -11,8 +11,11 @@ import { PhotoSlot } from "@/components/ui/PhotoSlot"
  *
  * Анимаций здесь намеренно нет: движение полностью в руках пользователя,
  * поэтому prefers-reduced-motion на компонент не влияет.
+ *
+ * Без `before` и `after` показывает оформленные слоты — шторка при этом
+ * работает, и заказчик видит саму интеракцию до того, как появятся фото.
  */
-export function CompareSlider({ caption, meta, className }) {
+export function CompareSlider({ caption, meta, className, before, after }) {
   const [value, setValue] = useState(50)
   const id = useId()
 
@@ -24,6 +27,8 @@ export function CompareSlider({ caption, meta, className }) {
           tint="primary"
           ratio="4 / 3"
           className="rounded-none border-0"
+          src={after}
+          alt={after ? `${caption}: после` : undefined}
         >
           <span className="absolute right-3 top-3 rounded-md bg-card/85 px-2 py-1 text-2xs font-medium uppercase tracking-widest backdrop-blur-sm">
             После
@@ -36,7 +41,13 @@ export function CompareSlider({ caption, meta, className }) {
           style={{ clipPath: `inset(0 ${100 - value}% 0 0)` }}
           aria-hidden="true"
         >
-          <PhotoSlot tint="muted" ratio="4 / 3" className="h-full rounded-none border-0">
+          <PhotoSlot
+            tint="muted"
+            ratio="4 / 3"
+            className="h-full rounded-none border-0"
+            src={before}
+            alt=""
+          >
             <span className="absolute left-3 top-3 rounded-md bg-card/85 px-2 py-1 text-2xs font-medium uppercase tracking-widest backdrop-blur-sm">
               До
             </span>

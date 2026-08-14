@@ -3,7 +3,7 @@ import { Section } from "@/components/layout/Section"
 import { Button } from "@/components/ui/button"
 import { Reveal } from "@/components/motion/Reveal"
 import { PhotoSlot } from "@/components/ui/PhotoSlot"
-import { salon } from "@/data/content"
+import { salon } from "@/data"
 
 /**
  * Контакты без формы. Прямые ссылки закрывают и «горит», и «сравнивает»:
