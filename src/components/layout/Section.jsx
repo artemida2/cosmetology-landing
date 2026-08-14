@@ -9,7 +9,9 @@ export function Section({ children, className, id, size = "default", ...props })
   const padding = {
     default: "py-20 md:py-28",
     tight: "py-12 md:py-16",
-    hero: "pt-28 pb-20 md:pt-36 md:pb-28",
+    // Шапка липкая и сама даёт воздух сверху; прежние pt-36 добавляли к ней
+    // ещё полтора сантиметра пустоты, и первый экран начинался с провала.
+    hero: "pt-24 pb-20 md:pt-28 md:pb-28",
   }[size]
 
   return (

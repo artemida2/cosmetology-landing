@@ -32,10 +32,12 @@ export function Hero() {
             </p>
           </Reveal>
 
+          {/* 16ch, а не 13: на 13 русский заголовок ломался на четыре строки
+              и первый экран становился лестницей из обрубков. */}
           <TextReveal
             as="h1"
             text={hero.title}
-            className="mt-5 max-w-[13ch] text-display font-display"
+            className="mt-5 max-w-[16ch] text-display font-display"
           />
 
           <Reveal delay={0.12}>
@@ -100,7 +102,13 @@ export function Hero() {
               decoding="async"
               width="1024"
               height="1536"
-              className="w-full rounded-card object-cover"
+              // Кадр вертикальный 2:3 и без ограничения оказывается на две
+              // головы выше текстовой колонки. Сетка выравнивает по центру,
+              // и весь текст съезжал вниз от разницы высот.
+              // object-position к низу: в кадре пустота сверху и шёлк снизу,
+              // а обрезка по центру оставляла бы именно середину — самое
+              // невыразительное место снимка.
+              className="max-h-[34rem] w-full rounded-card object-cover object-[center_72%]"
             />
           </Unmask>
         </Parallax>
