@@ -1,0 +1,49 @@
+import { Section } from "@/components/layout/Section"
+import { Reveal } from "@/components/motion/Reveal"
+import { Stagger, StaggerItem } from "@/components/motion/Stagger"
+import { safety, salon } from "@/data/content"
+
+/**
+ * Единственная инвертированная секция на странице. Тёмная плашка здесь
+ * работает как смысловая пауза перед FAQ, а не как «дизайнерский приём»,
+ * поэтому больше нигде не повторяется.
+ */
+export function Safety() {
+  return (
+    <Section id="safety" className="bg-ink text-ink-foreground">
+      <Reveal>
+        <div className="max-w-2xl">
+          <h2 className="text-headline">{safety.title}</h2>
+          <p className="mt-4 text-base leading-relaxed text-ink-muted">{safety.lead}</p>
+        </div>
+      </Reveal>
+
+      <Stagger className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        {safety.items.map((item, i) => (
+          <StaggerItem key={item.title}>
+            <div className="border-t border-ink-foreground/15 pt-5">
+              <p className="font-display text-sm tabular-nums text-ink-muted">
+                {String(i + 1).padStart(2, "0")}
+              </p>
+              <h3 className="mt-2 text-xl">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">{item.text}</p>
+            </div>
+          </StaggerItem>
+        ))}
+      </Stagger>
+
+      <Reveal delay={0.08}>
+        <p className="mt-12 text-sm text-ink-muted">
+          Медицинская лицензия № {salon.license.number} от {salon.license.date},{" "}
+          {salon.license.issuedBy}.{" "}
+          <a
+            href={salon.license.link}
+            className="font-medium text-ink-foreground underline underline-offset-4"
+          >
+            Посмотреть документ
+          </a>
+        </p>
+      </Reveal>
+    </Section>
+  )
+}
