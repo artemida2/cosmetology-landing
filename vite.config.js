@@ -21,9 +21,61 @@ function resolveBase() {
   return `/${repo}/`
 }
 
+/**
+ * Вставляет <link rel="preload"> для шрифтовых подмножеств, которыми набрана
+ * страница.
+ *
+ * Зачем: без предзагрузки браузер узнаёт о шрифте только когда дойдёт до CSS,
+ * успевает нарисовать текст запасным шрифтом и потом перерисовывает его
+ * настоящим. Замер на медленном 4G показал, что весь CLS страницы (0,07)
+ * состоит ровно из этой перерисовки.
+ *
+ * Руками пути не пропишешь: Vite добавляет к именам файлов хеш содержимого.
+ * Поэтому имена берутся из бандла на этапе сборки.
+ *
+ * @param {string[]} subsets Куски имён файлов, например ["cyrillic-wght"].
+ */
+function preloadFonts(subsets) {
+  return {
+    name: 'preload-fonts',
+    enforce: 'post',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        if (!ctx.bundle) return html
+        const files = Object.keys(ctx.bundle).filter(
+          (name) => name.endsWith('.woff2') && subsets.some((s) => name.includes(s)),
+        )
+        return {
+          html,
+          tags: files.map((file) => ({
+            tag: 'link',
+            attrs: {
+              rel: 'preload',
+              as: 'font',
+              type: 'font/woff2',
+              // crossorigin обязателен даже для своего домена: без него
+              // браузер скачает файл второй раз, уже для CSS.
+              crossorigin: '',
+              href: `${resolveBase()}${file}`,
+            },
+            injectTo: 'head-prepend',
+          })),
+        }
+      },
+    },
+  }
+}
+
 export default defineConfig({
   base: resolveBase(),
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    // Только кириллица: латинские подмножества на русской странице почти
+    // не используются, а каждый лишний preload отнимает канал у главного.
+    preloadFonts(['cyrillic-wght']),
+  ],
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
