@@ -34,7 +34,6 @@
   --text-headline--letter-spacing: -0.018em;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
 
   --radius-card: 1.25rem;

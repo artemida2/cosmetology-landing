@@ -32,8 +32,6 @@ export const DURATION = {
 export const EASE = {
   /** основной выход: быстро стартует, мягко тормозит */
   out: [0.16, 1, 0.3, 1],
-  /** лёгкий перелёт — только для мелких интерактивных элементов */
-  back: [0.34, 1.56, 0.64, 1],
   /** симметричная, для layout-переходов и модалок */
   inOut: [0.65, 0, 0.35, 1],
 }
@@ -101,11 +99,6 @@ export const layoutSpring = { type: "spring", stiffness: 380, damping: 34, mass:
 export const hoverLift = {
   whileHover: { y: -3, transition: { duration: DURATION.micro, ease: EASE.out } },
   whileTap: { scale: 0.98, transition: { duration: DURATION.micro } },
-}
-
-export const hoverGrow = {
-  whileHover: { scale: 1.03, transition: { duration: DURATION.micro, ease: EASE.back } },
-  whileTap: { scale: 0.97, transition: { duration: DURATION.micro } },
 }
 
 /* --- Reduced motion ------------------------------------------------------ */
