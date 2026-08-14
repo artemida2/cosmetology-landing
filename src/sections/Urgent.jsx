@@ -22,20 +22,32 @@ export function Urgent() {
             <h2 className="text-headline">{urgent.title}</h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">{urgent.lead}</p>
 
+            {/* Мессенджеры рисуются, только если канал заведён у салона:
+                у клона без WhatsApp иначе получилась бы кнопка в никуда.
+                Телефон есть всегда — он обязательное поле. */}
             <div className="mt-7 flex flex-wrap gap-2">
-              <Button asChild variant="accent" size="lg">
-                <a href={salon.whatsapp} target="_blank" rel="noreferrer noopener">
-                  <MessageCircle aria-hidden="true" />
-                  WhatsApp
-                </a>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="bg-card">
-                <a href={salon.telegram} target="_blank" rel="noreferrer noopener">
-                  <Send aria-hidden="true" />
-                  Telegram
-                </a>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="bg-card">
+              {salon.whatsapp ? (
+                <Button asChild variant="accent" size="lg">
+                  <a href={salon.whatsapp} target="_blank" rel="noreferrer noopener">
+                    <MessageCircle aria-hidden="true" />
+                    WhatsApp
+                  </a>
+                </Button>
+              ) : null}
+              {salon.telegram ? (
+                <Button asChild variant="outline" size="lg" className="bg-card">
+                  <a href={salon.telegram} target="_blank" rel="noreferrer noopener">
+                    <Send aria-hidden="true" />
+                    Telegram
+                  </a>
+                </Button>
+              ) : null}
+              <Button
+                asChild
+                variant={salon.whatsapp ? "outline" : "accent"}
+                size="lg"
+                className={salon.whatsapp ? "bg-card" : undefined}
+              >
                 <a href={salon.phoneHref}>
                   <Phone aria-hidden="true" />
                   Позвонить

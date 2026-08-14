@@ -35,13 +35,21 @@ export function Header() {
           <a
             href={salon.phoneHref}
             aria-label={`Позвонить: ${salon.phone}`}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border px-3 text-sm font-medium sm:min-h-6 sm:border-0 sm:px-0"
+            // min-w-11 нужен вместе с min-h-11: на телефоне внутри остаётся
+            // одна иконка 16px, и цель получалась 41×44 вместо 44×44.
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg border border-border px-3 text-sm font-medium sm:min-h-6 sm:min-w-0 sm:border-0 sm:px-0"
           >
             <Phone className="size-4 text-primary" aria-hidden="true" />
             <span className="hidden sm:inline">{salon.phone}</span>
           </a>
-          <Button asChild size="sm" variant="accent" className="h-11 sm:h-9">
-            <a href={salon.whatsapp} target="_blank" rel="noreferrer noopener">
+          <Button asChild size="sm" variant="accent" className="h-11 min-w-11 sm:h-9 sm:min-w-0">
+            {/* Мессенджер может быть не заведён у салона — тогда телефон,
+                а не ссылка на wa.me/undefined. */}
+            <a
+              href={salon.whatsapp ?? salon.phoneHref}
+              target={salon.whatsapp ? "_blank" : undefined}
+              rel={salon.whatsapp ? "noreferrer noopener" : undefined}
+            >
               <MessageCircle className="sm:hidden" aria-hidden="true" />
               <span className="hidden sm:inline">Написать</span>
               <span className="sr-only sm:hidden">Написать в WhatsApp</span>
@@ -90,12 +98,18 @@ export function Header() {
                 </motion.li>
               ))}
               <li className="mt-2 flex gap-2">
-                <Button asChild variant="accent" className="flex-1">
-                  <a href={salon.whatsapp} target="_blank" rel="noreferrer noopener">
-                    WhatsApp
-                  </a>
-                </Button>
-                <Button asChild variant="outline" className="flex-1">
+                {salon.whatsapp ? (
+                  <Button asChild variant="accent" className="flex-1">
+                    <a href={salon.whatsapp} target="_blank" rel="noreferrer noopener">
+                      WhatsApp
+                    </a>
+                  </Button>
+                ) : null}
+                <Button
+                  asChild
+                  variant={salon.whatsapp ? "outline" : "accent"}
+                  className="flex-1"
+                >
                   <a href={salon.phoneHref}>Позвонить</a>
                 </Button>
               </li>

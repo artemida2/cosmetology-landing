@@ -29,7 +29,9 @@ export function Process() {
         {process.steps.map((step) => (
           <RailCard key={step.n}>
             <div className="flex items-baseline gap-4">
-              <span className="font-display text-4xl font-semibold tabular-nums text-primary/35">
+              {/* 35% давали контраст 1.85:1 при требуемых 3:1 для крупного
+                  текста: номер шага несёт порядок, а не декорацию. */}
+              <span className="font-display text-4xl font-semibold tabular-nums text-primary/60">
                 {step.n}
               </span>
               <h3 className="text-2xl">{step.title}</h3>

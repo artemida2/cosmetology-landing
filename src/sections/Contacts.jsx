@@ -31,7 +31,7 @@ export function Contacts() {
                       href={salon.mapLink}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="font-medium underline underline-offset-4"
+                      className="inline-flex min-h-6 items-center font-medium underline underline-offset-4"
                     >
                       {salon.city}, {salon.address}
                     </a>
@@ -53,7 +53,10 @@ export function Contacts() {
                 <div>
                   <dt className="text-sm text-muted-foreground">Телефон</dt>
                   <dd className="mt-0.5">
-                    <a href={salon.phoneHref} className="font-medium underline underline-offset-4">
+                    <a
+                      href={salon.phoneHref}
+                      className="inline-flex min-h-6 items-center font-medium underline underline-offset-4"
+                    >
                       {salon.phone}
                     </a>
                   </dd>
@@ -61,19 +64,24 @@ export function Contacts() {
               </div>
             </dl>
 
+            {/* Канал может быть не заведён — тогда кнопки просто нет. */}
             <div className="mt-9 flex flex-wrap gap-2">
-              <Button asChild size="lg" variant="accent">
-                <a href={salon.whatsapp} target="_blank" rel="noreferrer noopener">
-                  <MessageCircle aria-hidden="true" />
-                  Написать в WhatsApp
-                </a>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <a href={salon.telegram} target="_blank" rel="noreferrer noopener">
-                  <Send aria-hidden="true" />
-                  Telegram
-                </a>
-              </Button>
+              {salon.whatsapp ? (
+                <Button asChild size="lg" variant="accent">
+                  <a href={salon.whatsapp} target="_blank" rel="noreferrer noopener">
+                    <MessageCircle aria-hidden="true" />
+                    Написать в WhatsApp
+                  </a>
+                </Button>
+              ) : null}
+              {salon.telegram ? (
+                <Button asChild size="lg" variant="outline">
+                  <a href={salon.telegram} target="_blank" rel="noreferrer noopener">
+                    <Send aria-hidden="true" />
+                    Telegram
+                  </a>
+                </Button>
+              ) : null}
             </div>
 
             <p className="mt-4 max-w-md text-sm text-muted-foreground">
