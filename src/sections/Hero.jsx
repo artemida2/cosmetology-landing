@@ -6,9 +6,10 @@ import { Reveal } from "@/components/motion/Reveal"
 import { Stagger, StaggerItem } from "@/components/motion/Stagger"
 import { TextReveal } from "@/components/motion/TextReveal"
 import { Magnetic } from "@/components/motion/Magnetic"
-import { PhotoSlot } from "@/components/ui/PhotoSlot"
+import { Parallax } from "@/components/motion/Parallax"
+import { Unmask } from "@/components/motion/Unmask"
 import { Disclaimer } from "@/components/ui/Disclaimer"
-import { hero, salon } from "@/data"
+import { asset, hero, salon } from "@/data"
 import { hoverLift, useInteraction } from "@/lib/motion"
 
 /**
@@ -82,15 +83,27 @@ export function Hero() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.1}>
-          <PhotoSlot
-            tint="primary"
-            ratio="4 / 5"
-            label="Кабинет, снятый как есть"
-            hint="Реальное помещение, дневной свет, без ретуши"
-            className="lg:rotate-1"
+        <Parallax speed={0.08} className="relative">
+          {/* Свечение живёт под кадром и уходит за его край — оно должно
+              читаться как свет в комнате, а не как рамка вокруг картинки. */}
+          <div
+            aria-hidden="true"
+            className="glow-warm pointer-events-none absolute -inset-x-16 -inset-y-20 -z-10 blur-2xl"
           />
-        </Reveal>
+          <Unmask from="bottom">
+            <img
+              src={asset("hero.webp")}
+              alt=""
+              // Единственная картинка выше сгиба: грузим сразу и в первую
+              // очередь, это и есть LCP страницы.
+              fetchPriority="high"
+              decoding="async"
+              width="1024"
+              height="1536"
+              className="w-full rounded-card object-cover"
+            />
+          </Unmask>
+        </Parallax>
       </div>
 
       <Stagger className="mt-14 grid gap-px overflow-hidden rounded-card border border-border bg-border sm:grid-cols-3">

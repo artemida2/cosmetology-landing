@@ -14,6 +14,7 @@ import { Contacts } from "@/sections/Contacts"
 import { Footer } from "@/sections/Footer"
 import { PrivacyDialog } from "@/components/legal/PrivacyDialog"
 import { CookieNotice } from "@/components/legal/CookieNotice"
+import { asset } from "@/data"
 
 /**
  * Порядок секций собран под три портрета аудитории:
@@ -41,6 +42,14 @@ export default function App() {
       >
         Перейти к содержанию
       </a>
+
+      {/* Зерно бумаги поверх всей страницы. Лежит на отдельном узле, а не
+          на body, чтобы не мешать stacking-контексту липких секций. */}
+      <div
+        aria-hidden="true"
+        className="page-grain"
+        style={{ "--grain-src": `url(${asset("grain.webp")})` }}
+      />
 
       <ScrollProgress />
       <Header />

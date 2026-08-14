@@ -14,7 +14,7 @@
  */
 
 import { execSync } from "node:child_process"
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -85,6 +85,23 @@ html = html.replace(/(<(?:img|source)[^>]+(?:src|srcset)=")([^"]+)(")/g, (m, pre
   return file ? `${pre}${toDataUri(file)}${post}` : m
 })
 
+/**
+ * Картинки из public/img подставляются в рантайме хелпером asset(), поэтому
+ * в HTML их путей нет и постобработкой разметки их не поймать. Отдаём карту
+ * «имя файла -> data-URI» в глобальную переменную: asset() смотрит в неё
+ * первым делом, а в обычной сборке её просто нет.
+ */
+const imgDir = path.join(DIST, "img")
+if (existsSync(imgDir)) {
+  const map = Object.fromEntries(
+    readdirSync(imgDir).map((file) => [file, toDataUri(path.join(imgDir, file))]),
+  )
+  html = html.replace(
+    /<\/head>/,
+    `<script>window.__INLINE_ASSETS__=${JSON.stringify(map)}</script></head>`,
+  )
+}
+
 // Иконка вкладки: лежит в public/, относительный путь из папки preview не
 // разрешается, и в консоли появляется ERR_FILE_NOT_FOUND.
 html = html.replace(/(<link[^>]+rel="icon"[^>]+href=")([^"]+)(")/g, (m, pre, ref, post) => {
@@ -133,7 +150,7 @@ const artifactFile = path.join(OUT_DIR, `${name}.artifact.html`)
 writeFileSync(artifactFile, artifact)
 
 const bytes = Buffer.byteLength(html)
-const leftovers = (html.match(/(?:src|href)="[^"]*assets\//g) ?? []).length
+const leftovers = (html.match(/(?:src|href)="[^"]*(?:assets|img)\//g) ?? []).length
 
 console.log(`\n  ${outFile}`)
 console.log(`  ${artifactFile}  (для публикации как Artifact)`)

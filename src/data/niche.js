@@ -72,6 +72,7 @@ export const urgent = {
 export const services = [
   {
     id: "laser",
+    image: "service-laser.webp",
     name: "Лазерная эпиляция",
     device: "Диодный лазер 808 нм с сапфировым охлаждением",
     summary:
@@ -89,6 +90,7 @@ export const services = [
   },
   {
     id: "face",
+    image: "service-face.webp",
     name: "Чистки и пилинги",
     device: "Ультразвуковой скрабер, вапоризатор, кислотные пилинги с нейтрализатором",
     summary:
@@ -106,6 +108,7 @@ export const services = [
   },
   {
     id: "injection",
+    image: "service-injection.webp",
     name: "Инъекционная косметология",
     device: "Препараты с сертификатами, канюли и инсулиновые шприцы",
     summary:
@@ -128,6 +131,7 @@ export const services = [
   },
   {
     id: "spa",
+    image: "service-spa.webp",
     name: "SPA и массаж",
     device: "Разогретые базальтовые камни, обёртывания, ароматерапия",
     summary:

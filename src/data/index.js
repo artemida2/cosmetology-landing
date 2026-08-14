@@ -37,6 +37,21 @@ export function fill(value) {
   return value.replace(/\{(\w+)\}/g, (whole, key) => TOKENS[key] ?? whole)
 }
 
+/**
+ * Путь к файлу из public/ с учётом базового пути сборки.
+ *
+ * На GitHub Pages сайт лежит не в корне домена, а в /<репозиторий>/, поэтому
+ * «/img/hero.webp» там ведёт в никуда. BASE_URL Vite подставляет сам —
+ * и локально, и в CI.
+ *
+ * Ветка с __INLINE_ASSETS__ нужна одностраничному превью: там весь сайт
+ * лежит одним файлом, внешние запросы запрещены, и scripts/preview.mjs
+ * подкладывает сюда карту «имя файла -> data-URI». В обычной сборке этой
+ * переменной нет, и путь считается как обычно.
+ */
+export const asset = (file) =>
+  globalThis.__INLINE_ASSETS__?.[file] ?? `${import.meta.env.BASE_URL}img/${file}`
+
 function fillDeep(value) {
   if (typeof value === "string") return fill(value)
   if (Array.isArray(value)) return value.map(fillDeep)
