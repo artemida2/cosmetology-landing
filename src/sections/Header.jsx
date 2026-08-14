@@ -43,16 +43,19 @@ export function Header() {
             <span className="hidden sm:inline">{salon.phone}</span>
           </a>
           <Button asChild size="sm" variant="accent" className="h-11 min-w-11 sm:h-9 sm:min-w-0">
-            {/* Мессенджер может быть не заведён у салона — тогда телефон,
-                а не ссылка на wa.me/undefined. */}
+            {/* primaryHref — первый заведённый канал, иначе телефон. */}
             <a
-              href={salon.whatsapp ?? salon.phoneHref}
-              target={salon.whatsapp ? "_blank" : undefined}
-              rel={salon.whatsapp ? "noreferrer noopener" : undefined}
+              href={salon.primaryHref}
+              target={salon.messenger ? "_blank" : undefined}
+              rel={salon.messenger ? "noreferrer noopener" : undefined}
             >
               <MessageCircle className="sm:hidden" aria-hidden="true" />
               <span className="hidden sm:inline">Написать</span>
-              <span className="sr-only sm:hidden">Написать в WhatsApp</span>
+              {/* Канал у точек разный — подпись для экранного диктора
+                  нейтральная, иначе она обещала бы WhatsApp там, где его нет. */}
+              <span className="sr-only sm:hidden">
+                {salon.messenger ? "Написать в мессенджер" : `Позвонить: ${salon.phone}`}
+              </span>
             </a>
           </Button>
 
@@ -107,7 +110,7 @@ export function Header() {
                 ) : null}
                 <Button
                   asChild
-                  variant={salon.whatsapp ? "outline" : "accent"}
+                  variant={salon.messenger ? "outline" : "accent"}
                   className="flex-1"
                 >
                   <a href={salon.phoneHref}>Позвонить</a>

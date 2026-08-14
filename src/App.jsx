@@ -14,7 +14,9 @@ import { Contacts } from "@/sections/Contacts"
 import { Footer } from "@/sections/Footer"
 import { PrivacyDialog } from "@/components/legal/PrivacyDialog"
 import { CookieNotice } from "@/components/legal/CookieNotice"
-import { asset } from "@/data"
+import { asset, hiddenSections } from "@/data"
+
+const show = (id) => !hiddenSections.has(id)
 
 /**
  * Порядок секций собран под три портрета аудитории:
@@ -54,16 +56,20 @@ export default function App() {
       <ScrollProgress />
       <Header />
 
+      {/* Секции, которые конкретной точке не подходят, перечисляются
+          в hideSections в business.json. Например, подробное описание
+          лазерной эпиляции не нужно салону, который занимается только
+          коррекцией фигуры. */}
       <main id="main">
         <Hero />
-        <Urgent />
+        {show("urgent") ? <Urgent /> : null}
         <Services />
-        <Masters />
-        <Process />
-        <BeforeAfter />
-        <Safety />
-        <Faq />
-        <Reviews />
+        {show("masters") ? <Masters /> : null}
+        {show("process") ? <Process /> : null}
+        {show("results") ? <BeforeAfter /> : null}
+        {show("safety") ? <Safety /> : null}
+        {show("faq") ? <Faq /> : null}
+        {show("reviews") ? <Reviews /> : null}
         <Contacts />
       </main>
 

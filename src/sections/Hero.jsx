@@ -50,12 +50,12 @@ export function Hero() {
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Magnetic>
                 <Button asChild size="lg" variant="accent">
-                  {/* Мессенджер может быть не заведён у конкретного салона —
-                      тогда ведём на телефон, а не на wa.me/undefined. */}
+                  {/* primaryHref — первый заведённый канал: WhatsApp,
+                      Telegram, ВКонтакте, иначе телефон. */}
                   <a
-                    href={salon.whatsapp ?? salon.phoneHref}
-                    target={salon.whatsapp ? "_blank" : undefined}
-                    rel={salon.whatsapp ? "noreferrer noopener" : undefined}
+                    href={salon.primaryHref}
+                    target={salon.messenger ? "_blank" : undefined}
+                    rel={salon.messenger ? "noreferrer noopener" : undefined}
                   >
                     <MessageCircle aria-hidden="true" />
                     {hero.primaryCta.label}
@@ -80,7 +80,7 @@ export function Hero() {
               >
                 {salon.phone}
               </a>
-              . {salon.hours}
+              {salon.hours ? `. ${salon.hours}` : null}
             </p>
           </Reveal>
         </div>

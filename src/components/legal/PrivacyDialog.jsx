@@ -15,10 +15,28 @@ import { DURATION, EASE } from "@/lib/motion"
  * конкретное юрлицо, перечень собираемых данных и используемую аналитику.
  */
 
+/**
+ * Реквизиты собираются из того, что заполнено. У части точек юрлица,
+ * ОГРН и лицензии в данных пока нет, и подставлять «undefined» в текст
+ * политики нельзя — как и падать на этом.
+ */
+const operator = [
+  salon.legalName ? `Оператор — ${salon.legalName}` : `Оператор — ${salon.name}`,
+  salon.ogrn && `ОГРН ${salon.ogrn}`,
+  salon.inn && `ИНН ${salon.inn}`,
+  `адрес: ${salon.city}, ${salon.address}`,
+]
+  .filter(Boolean)
+  .join(", ")
+
+const licenseLine = salon.license
+  ? ` Медицинская лицензия № ${salon.license.number}${salon.license.date ? ` от ${salon.license.date}` : ""}.`
+  : ""
+
 const SECTIONS = [
   {
     title: "1. Кто обрабатывает данные",
-    body: `Оператор — ${salon.legalName}, ОГРН ${salon.ogrn}, ИНН ${salon.inn}, адрес: ${salon.city}, ${salon.address}. Медицинская лицензия № ${salon.license.number} от ${salon.license.date}.`,
+    body: `${operator}.${licenseLine}`,
   },
   {
     title: "2. Какие данные собираются на сайте",

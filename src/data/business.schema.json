@@ -30,7 +30,33 @@
     "phone": { "type": "string", "description": "Как показывать на экране: +7 (900) 123-45-67. tel: собирается автоматически." },
     "whatsapp": { "type": "string", "description": "Только цифры: 79001234567. Пусто — блок мессенджера не выводится." },
     "telegram": { "type": "string", "description": "Юзернейм без собаки. Пусто — блок не выводится." },
+    "vk": { "type": "string", "description": "Полная ссылка на сообщество ВКонтакте." },
     "email": { "type": "string" },
+
+    "hideSections": {
+      "type": "array",
+      "description": "Секции, которые этой точке не подходят: urgent, masters, process, results, safety, faq, reviews. Пункты меню в скрытые секции убираются автоматически.",
+      "items": { "type": "string" }
+    },
+    "hideServices": {
+      "type": "array",
+      "description": "Идентификаторы нишевых групп услуг, которых у точки нет: laser, face, injection, spa.",
+      "items": { "type": "string" }
+    },
+    "serviceOverrides": {
+      "type": "object",
+      "description": "Замена содержимого нишевой группы по её id. Тексты группы (device, summary, honest) сохраняются, если не переданы явно.",
+      "additionalProperties": true
+    },
+    "extraGroupName": {
+      "type": "string",
+      "description": "Название группы, куда попадают extraServices без поля group. По умолчанию «Ещё у нас есть»."
+    },
+    "nicheOverrides": {
+      "type": "object",
+      "description": "Точечная замена любого блока нишевого слоя: hero, urgent, process, safety, faq, seo, masters, reviews, beforeAfter, services, disclaimer. Слияние глубокое, но массивы заменяются целиком.",
+      "additionalProperties": true
+    },
 
     "legal": {
       "type": "object",

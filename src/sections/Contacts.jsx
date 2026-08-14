@@ -40,13 +40,15 @@ export function Contacts() {
                 </div>
               </div>
 
-              <div className="flex gap-4">
-                <Clock className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-                <div>
-                  <dt className="text-sm text-muted-foreground">Часы работы</dt>
-                  <dd className="mt-0.5 font-medium">{salon.hours}</dd>
+              {salon.hours ? (
+                <div className="flex gap-4">
+                  <Clock className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+                  <div>
+                    <dt className="text-sm text-muted-foreground">Часы работы</dt>
+                    <dd className="mt-0.5 font-medium">{salon.hours}</dd>
+                  </div>
                 </div>
-              </div>
+              ) : null}
 
               <div className="flex gap-4">
                 <Phone className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
@@ -79,6 +81,13 @@ export function Contacts() {
                   <a href={salon.telegram} target="_blank" rel="noreferrer noopener">
                     <Send aria-hidden="true" />
                     Telegram
+                  </a>
+                </Button>
+              ) : null}
+              {salon.vk ? (
+                <Button asChild size="lg" variant="outline">
+                  <a href={salon.vk} target="_blank" rel="noreferrer noopener">
+                    ВКонтакте
                   </a>
                 </Button>
               ) : null}

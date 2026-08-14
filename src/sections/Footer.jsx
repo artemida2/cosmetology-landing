@@ -17,8 +17,12 @@ export function Footer({ onOpenPolicy }) {
             <p className="mt-1 text-sm text-muted-foreground">{salon.tagline}</p>
             <p className="mt-5 text-sm text-muted-foreground">
               {salon.city}, {salon.address}
-              <br />
-              {salon.hours}
+              {salon.hours ? (
+                <>
+                  <br />
+                  {salon.hours}
+                </>
+              ) : null}
             </p>
             <a
               href={salon.phoneHref}
@@ -56,23 +60,35 @@ export function Footer({ onOpenPolicy }) {
                   Политика обработки персональных данных
                 </button>
               </li>
-              <li>
-                <a
-                  href={salon.license.link}
-                  className="inline-flex min-h-6 items-center py-1 text-sm text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
-                >
-                  Медицинская лицензия
-                </a>
-              </li>
+              {salon.license?.link ? (
+                <li>
+                  <a
+                    href={salon.license.link}
+                    className="inline-flex min-h-6 items-center py-1 text-sm text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+                  >
+                    Медицинская лицензия
+                  </a>
+                </li>
+              ) : null}
             </ul>
           </div>
         </div>
 
         <div className="mt-12 space-y-2 border-t border-border pt-8 text-xs leading-relaxed text-muted-foreground">
-          <p>
-            {salon.legalName}, ОГРН {salon.ogrn}, ИНН {salon.inn}. Медицинская лицензия
-            № {salon.license.number} от {salon.license.date}, выдана: {salon.license.issuedBy}.
-          </p>
+          {/* Строка реквизитов собирается из того, что есть. Нет ничего —
+              строки нет: «ОГРН —» выглядит как сломанная подстановка. */}
+          {(() => {
+            const parts = [
+              salon.legalName,
+              salon.ogrn && `ОГРН ${salon.ogrn}`,
+              salon.inn && `ИНН ${salon.inn}`,
+              salon.license &&
+                `Медицинская лицензия № ${salon.license.number}` +
+                  (salon.license.date ? ` от ${salon.license.date}` : "") +
+                  (salon.license.issuedBy ? `, выдана: ${salon.license.issuedBy}` : ""),
+            ].filter(Boolean)
+            return parts.length ? <p>{parts.join(". ")}.</p> : null
+          })()}
           <Disclaimer />
           <p>
             Информация на сайте не является публичной офертой. Результат процедур

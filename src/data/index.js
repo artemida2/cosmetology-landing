@@ -75,39 +75,96 @@ export const contacts = {
   phoneHref: `tel:+${digits(business.phone)}`,
   whatsapp: business.whatsapp ? `https://wa.me/${digits(business.whatsapp)}` : null,
   telegram: business.telegram ? `https://t.me/${business.telegram.replace(/^@/, "")}` : null,
+  // У части точек в регионах ВКонтакте — единственный канал кроме телефона.
+  vk: business.vk || null,
   email: business.email || null,
   emailHref: business.email ? `mailto:${business.email}` : null,
   mapLink: business.mapLink || null,
   address: business.address,
   addressFull: [business.city, business.address].filter(Boolean).join(", "),
   addressNote: business.addressNote || null,
-  hours: business.hours,
+  // Пусто — часов у нас нет. Выдуманный график хуже отсутствующего:
+  // по нему приезжают к закрытой двери.
+  hours: business.hours || null,
 }
+
+/**
+ * Куда ведёт главная кнопка «написать». Первый заведённый канал по порядку
+ * предпочтения, иначе телефон.
+ *
+ * Нужно потому, что каналы у точек разные: где-то только WhatsApp, где-то
+ * только ВКонтакте. Раньше кнопка знала лишь про WhatsApp, и у точки без
+ * него подпись «Написать ВКонтакте» вела на tel: — подпись обещала одно,
+ * ссылка делала другое.
+ */
+contacts.messenger = contacts.whatsapp ?? contacts.telegram ?? contacts.vk ?? null
+contacts.primaryHref = contacts.messenger ?? contacts.phoneHref
+
+/* ------------------------------------------------- переопределения ниши */
+
+/**
+ * Ниша задаёт рамку, но точки внутри одной ниши различаются сильнее, чем
+ * названием и телефоном: у одной инъекции и чистки, у другой только
+ * коррекция фигуры, у третьей одна эпиляция. Поэтому клиент может не только
+ * дописать своё, но и переписать любой нишевый блок.
+ *
+ * Слияние глубокое, но массивы заменяются целиком: наполовину переписанный
+ * список шагов процедуры — это почти всегда ошибка, а не намерение.
+ */
+function deepMerge(base, patch) {
+  if (patch === undefined) return base
+  if (patch === null || Array.isArray(patch) || typeof patch !== "object") return patch
+  if (base === null || typeof base !== "object" || Array.isArray(base)) return patch
+  const out = { ...base }
+  for (const [k, v] of Object.entries(patch)) out[k] = deepMerge(base[k], v)
+  return out
+}
+
+const overrides = business.nicheOverrides ?? {}
+const from = (key) => fillDeep(deepMerge(niche[key], overrides[key]))
+
+/** Секции, которые этой точке не подходят. Читается в App.jsx. */
+export const hiddenSections = new Set(business.hideSections ?? [])
 
 /* --------------------------------------------------------------- услуги */
 
 /**
- * Услуги салона дописываются в конец своей нишевой группы, а если такой
- * группы нет — собираются в отдельную. Порядок важен: типовое идёт первым,
- * потому что за ним и приходят, а специфика салона — уточнение.
+ * Порядок сборки прайса:
+ *   1. берём нишевые группы, выбрасываем ненужные точке (hideServices);
+ *   2. в оставшихся заменяем позиции, если у точки свои цены
+ *      (serviceOverrides по id группы — тексты группы при этом сохраняются);
+ *   3. дописываем extraServices: с полем group — в конец своей группы,
+ *      без него — в отдельную.
+ *
+ * Типовое идёт первым, потому что за ним и приходят, а специфика точки —
+ * уточнение.
  */
 function mergeServices() {
-  const groups = fillDeep(niche.services).map((g) => ({ ...g, items: [...g.items] }))
-  const own = []
+  const hidden = new Set(business.hideServices ?? [])
+  const patches = business.serviceOverrides ?? {}
 
+  const groups = from("services")
+    .filter((g) => !hidden.has(g.id))
+    .map((g) => {
+      const patch = patches[g.id]
+      return { ...g, ...(patch ?? {}), items: [...(patch?.items ?? g.items)] }
+    })
+
+  const own = []
   for (const extra of business.extraServices ?? []) {
     const target = extra.group && groups.find((g) => g.id === extra.group || g.name === extra.group)
     const item = { name: extra.name, price: extra.price, note: extra.note }
     if (target) target.items.push(item)
-    else own.push(item)
+    else own.push({ ...item, group: extra.groupName })
   }
 
   if (own.length) {
+    // Название отдельной группы можно задать через extraGroupName, иначе
+    // нейтральное: «Ещё у нас есть» уместно не всякой точке.
     groups.push({
       id: "extra",
-      name: "Ещё у нас есть",
-      summary: "Услуги этого салона сверх типового набора.",
-      items: own,
+      name: business.extraGroupName ?? "Ещё у нас есть",
+      items: own.map(({ group, ...rest }) => rest),
     })
   }
   return groups
@@ -117,14 +174,17 @@ function mergeServices() {
 
 export { business }
 
-export const hero = fillDeep(niche.hero)
-export const urgent = fillDeep(niche.urgent)
+export const hero = from("hero")
+export const urgent = from("urgent")
 export const services = mergeServices()
-export const process = fillDeep(niche.process)
-export const safety = fillDeep(niche.safety)
-export const nav = fillDeep(niche.nav)
-export const seo = fillDeep(seoTemplates)
-export const faq = [...fillDeep(niche.faq), ...(business.extraFaq ?? [])]
+export const process = from("process")
+export const safety = from("safety")
+export const seo = fillDeep(deepMerge(seoTemplates, overrides.seo))
+
+/** Пункты меню, ведущие в скрытые секции, из навигации убираются. */
+export const nav = from("nav").filter((item) => !hiddenSections.has(item.href.replace("#", "")))
+
+export const faq = [...from("faq"), ...(business.extraFaq ?? [])]
 
 /**
  * Рамка секции — из ниши, содержимое — из салона.
@@ -133,17 +193,17 @@ export const faq = [...fillDeep(niche.faq), ...(business.extraFaq ?? [])]
  * задеплоен сайт, и собирается через asset() здесь, а не хранится в данных.
  */
 export const masters = {
-  ...fillDeep(niche.masters),
+  ...from("masters"),
   items: (business.masters ?? []).map((m) => ({
     ...m,
     photo: m.photo ? asset(m.photo) : null,
   })),
 }
 
-export const reviews = { ...fillDeep(niche.reviews), items: business.reviews ?? [] }
+export const reviews = { ...from("reviews"), items: business.reviews ?? [] }
 
 export const beforeAfter = {
-  ...fillDeep(niche.beforeAfter),
+  ...from("beforeAfter"),
   cases: (business.beforeAfter ?? []).map((c) => ({
     ...c,
     before: c.before ? asset(c.before) : null,
@@ -151,12 +211,20 @@ export const beforeAfter = {
   })),
 }
 
-export const DISCLAIMER = niche.disclaimer
+export const DISCLAIMER = overrides.disclaimer ?? niche.disclaimer
 
+/**
+ * Реквизиты. Пустые поля означают «данных пока нет» — секции об этом знают
+ * и просто не выводят строку. Показывать «ОГРН —» хуже, чем не показывать
+ * ничего: это выглядит как сломанная подстановка.
+ */
+const rawLegal = business.legal ?? {}
 export const legal = {
-  ...business.legal,
-  legalName: business.legalName,
-  disclaimer: niche.disclaimer,
+  ogrn: rawLegal.ogrn || null,
+  inn: rawLegal.inn || null,
+  license: rawLegal.license?.number ? rawLegal.license : null,
+  legalName: business.legalName || null,
+  disclaimer: DISCLAIMER,
 }
 
 /**

@@ -32,20 +32,27 @@ export function Safety() {
         ))}
       </Stagger>
 
-      <Reveal delay={0.08}>
-        <p className="mt-12 text-sm text-ink-muted">
-          Медицинская лицензия № {salon.license.number} от {salon.license.date},{" "}
-          {salon.license.issuedBy}.{" "}
-          {/* inline-block с min-h-6: строчная ссылка внутри абзаца имела
-              высоту 17px, а WCAG 2.5.8 (AA) требует минимум 24px по цели. */}
-          <a
-            href={salon.license.link}
-            className="inline-block min-h-6 font-medium text-ink-foreground underline underline-offset-4"
-          >
-            Посмотреть документ
-          </a>
-        </p>
-      </Reveal>
+      {/* Лицензии может не быть в данных — тогда строки просто нет.
+          Заглушка «лицензия № —» читается как сломанная подстановка. */}
+      {salon.license ? (
+        <Reveal delay={0.08}>
+          <p className="mt-12 text-sm text-ink-muted">
+            Медицинская лицензия № {salon.license.number}
+            {salon.license.date ? ` от ${salon.license.date}` : null}
+            {salon.license.issuedBy ? `, ${salon.license.issuedBy}` : null}.{" "}
+            {salon.license.link ? (
+              /* inline-block с min-h-6: строчная ссылка внутри абзаца имела
+                 высоту 17px, а WCAG 2.5.8 (AA) требует минимум 24px по цели. */
+              <a
+                href={salon.license.link}
+                className="inline-block min-h-6 font-medium text-ink-foreground underline underline-offset-4"
+              >
+                Посмотреть документ
+              </a>
+            ) : null}
+          </p>
+        </Reveal>
+      ) : null}
     </Section>
   )
 }

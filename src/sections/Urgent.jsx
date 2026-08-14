@@ -42,11 +42,18 @@ export function Urgent() {
                   </a>
                 </Button>
               ) : null}
+              {salon.vk ? (
+                <Button asChild variant="outline" size="lg" className="bg-card">
+                  <a href={salon.vk} target="_blank" rel="noreferrer noopener">
+                    ВКонтакте
+                  </a>
+                </Button>
+              ) : null}
               <Button
                 asChild
-                variant={salon.whatsapp ? "outline" : "accent"}
+                variant={salon.messenger ? "outline" : "accent"}
                 size="lg"
-                className={salon.whatsapp ? "bg-card" : undefined}
+                className={salon.messenger ? "bg-card" : undefined}
               >
                 <a href={salon.phoneHref}>
                   <Phone aria-hidden="true" />
