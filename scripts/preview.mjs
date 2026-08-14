@@ -101,10 +101,42 @@ const name = JSON.parse(readFileSync(path.join(ROOT, "package.json"), "utf8")).n
 const outFile = path.join(OUT_DIR, `${name}.html`)
 writeFileSync(outFile, html)
 
+/**
+ * Вариант для публикации как Artifact: там содержимое файла оборачивают
+ * в собственный каркас документа, поэтому свои <!doctype>, <html>, <head>
+ * и <body> отдавать нельзя — получится документ внутри документа.
+ * Оставляем заголовок, стили, содержимое body и скрипты.
+ */
+const pick = (re) => html.match(re)?.[1] ?? ""
+const SCRIPT_RE = /<script[\s\S]*?<\/script>/g
+
+/* Скрипты собираются со всего документа, а не из body: Vite кладёт модуль
+   приложения в <head>, и выборка «только body» вырезала бы весь React —
+   страница открывалась бы пустой. Из body их при этом убираем, иначе
+   те, что там были, попали бы в файл дважды. */
+const scripts = html.match(SCRIPT_RE) ?? []
+const bodyInner = pick(/<body[^>]*>([\s\S]*?)<\/body>/).replace(SCRIPT_RE, "")
+
+const artifact = [
+  `<title>${pick(/<title>([\s\S]*?)<\/title>/)}</title>`,
+  ...(html.match(/<style>[\s\S]*?<\/style>/g) ?? []),
+  bodyInner,
+  ...scripts,
+].join("\n")
+
+if (!scripts.length) {
+  console.log("\n  ✗ В artifact-варианте не осталось скриптов — страница будет пустой.\n")
+  process.exit(1)
+}
+
+const artifactFile = path.join(OUT_DIR, `${name}.artifact.html`)
+writeFileSync(artifactFile, artifact)
+
 const bytes = Buffer.byteLength(html)
 const leftovers = (html.match(/(?:src|href)="[^"]*assets\//g) ?? []).length
 
 console.log(`\n  ${outFile}`)
+console.log(`  ${artifactFile}  (для публикации как Artifact)`)
 console.log(`  размер: ${(bytes / 1024 / 1024).toFixed(2)} МБ из ${LIMIT_MB} МБ`)
 console.log(
   leftovers === 0
