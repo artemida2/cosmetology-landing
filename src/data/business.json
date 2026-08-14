@@ -67,7 +67,7 @@
   "beforeAfter": [
     {
       "id": "c1",
-      "label": "Курс чисток и пилингов",
+      "label": "Постакне и неровный тон",
       "before": "case-1-before.webp",
       "after": "case-1-after.webp",
       "procedures": "4 процедуры",
@@ -76,7 +76,7 @@
     },
     {
       "id": "c2",
-      "label": "Работа с постакне",
+      "label": "Расширенные поры и чёрные точки",
       "before": "case-2-before.webp",
       "after": "case-2-after.webp",
       "procedures": "6 процедур",
